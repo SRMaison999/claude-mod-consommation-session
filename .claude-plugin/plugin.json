@@ -1,6 +1,6 @@
 {
   "name": "consommation-session",
-  "version": "0.1.0",
+  "version": "0.4.1",
   "description": "Panneau Consommation de la session : contexte, total des tokens et classement des outils",
   "types": "./types/index.d.ts"
 }
