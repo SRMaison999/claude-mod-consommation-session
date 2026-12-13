@@ -410,3 +410,24 @@ test("les noms coupés par l'ancienne version sont réunis sur une ligne qui le 
   expect(await ui.find({ type: 'Text', text: /^git status$/ })).toBeTruthy()
   await ui.unmount()
 })
+
+test('/consommation ferme puis rouvre le panneau, et dit si ça a marché', async ($, on) => {
+  mock.clock(on, { now: Date.UTC(2026, 11, 13, 9, 5) })
+  on('command.register', () => ({ value: { command: 'consommation' } }))
+  const actes: string[] = []
+  let place = true
+  on('ui.close', () => {
+    actes.push('close')
+    return { value: undefined } as never
+  })
+  on('ui.open', () => {
+    actes.push('open')
+    return { value: place ? { isPlaced: true } : { isPlaced: false, reason: 'pas de place' } } as never
+  })
+  const ok = await $.command.run({ command: 'consommation', args: '' } as never)
+  expect(actes).toEqual(['close', 'open'])
+  expect((ok as { text?: string }).text).toMatch(/^Panneau Consommation de la session ouvert\./)
+  place = false
+  const echec = await $.command.run({ command: 'consommation', args: '' } as never)
+  expect((echec as { text?: string }).text).toMatch(/^Le panneau Consommation de la session n'a pas pu s'afficher \(pas de place\)\./)
+})

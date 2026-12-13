@@ -335,11 +335,18 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'consommation' }, async $ => {
-    await $.ui.open({ id: PANNEAU, title: TITRE })
+    // Un onglet fermé par la personne peut rester ouvert pour Claude Code : un nouvel « open » ne
+    // ferait alors rien. Le panneau est donc fermé puis rouvert.
+    await $.ui.close({ id: PANNEAU }).catch(() => undefined)
+    const ouvert = await $.ui.open({ id: PANNEAU, title: TITRE }).catch((err: unknown) => ({ isPlaced: false as const, reason: String(err) }))
 
     await detection
     const a = appliCourante
     const app = a ? `Application détectée : ${a.nom} (${TYPES[a.type]}).` : `Aucune application détectée dans ${racine ?? '(dossier inconnu)'}.`
+    if (!ouvert.isPlaced) {
+      const raison = 'reason' in ouvert && ouvert.reason ? ` (${String(ouvert.reason)})` : ''
+      return { text: `Le panneau Consommation de la session n'a pas pu s'afficher${raison}. ${app}` }
+    }
     return { text: `Panneau Consommation de la session ouvert. ${app}` }
   })
 
