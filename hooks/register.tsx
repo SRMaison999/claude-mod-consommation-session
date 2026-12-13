@@ -612,8 +612,7 @@ export const register: Register = on => {
         {ligne(
           <Text dimColor>Dossier</Text>,
           pj.lieu === 'local' ? (
-            // Un lien vers le dossier : c'est l'application qui l'ouvre, comme un clic sur un
-            // fichier, donc la fenêtre de l'Explorateur vient au premier plan.
+            // Un lien vers le dossier : l'application de bureau l'ouvre dans sa vue des fichiers.
             <Markdown text={'[' + pj.dossier.replace(/([\\\[\]_*`])/g, '\\$1') + '](<file:///' + pj.dossier.replace(/\\/g, '/') + '>)'} />
           ) : (
             <Text wrap="wrap">{pj.dossier}</Text>

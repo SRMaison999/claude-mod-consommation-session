@@ -12,7 +12,7 @@ Replié par défaut : le nom du projet et « cet ordinateur » (ou « dans le cl
 déplie le détail :
 
 - **Ordinateur** : le nom de la machine ;
-- **Dossier** : le dossier du projet. Un clic dessus l'ouvre dans l'Explorateur Windows ;
+- **Dossier** : le dossier du projet. Dans l'application de bureau, un clic dessus l'ouvre dans la vue des fichiers de l'application (pas dans l'Explorateur Windows) ;
 - **GitHub** : le dépôt (`propriétaire/nom`), ou « aucun dépôt » ;
 - **Branche** : la branche en cours ;
 - **Fusion** (sur une branche de travail seulement) : « Fusionnée (PR 42) », « PR 42 ouverte »,
@@ -111,7 +111,7 @@ Puis ouvrir une nouvelle session.
 
 - Le panneau demande une version récente de Claude Code. Une ancienne commande `claude` (par exemple
   installée par npm et jamais mise à jour) ne sait pas charger ce mode.
-- Le lancement d'application et l'ouverture du dossier sont prévus pour Windows.
+- Le lancement d'application est prévu pour Windows.
 - La partie Android n'a pas été essayée sur un vrai émulateur.
 - Seuls les fichiers modifiés par les outils d'édition de Claude apparaissent dans les dernières
   modifications, pas ceux changés par une commande du terminal.
