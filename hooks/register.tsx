@@ -5,29 +5,29 @@ import type { Appli, Categorie, Cible, Conso, Modif, Projet } from '../types'
 import { lireProjet } from './projet'
 import { TYPES, dansLeProjet, detecter, ecrireOptions, etatDe, lireModifs, lireOptions, noterModif, ouvrir } from './application'
 
-const PANNEAU = 'consommation-session'
-const TITRE = 'Consommation de la session'
+const PANNEAU = 'tableau-de-bord'
+const TITRE = 'Tableau de bord'
 
 const vide: Conso = { amorce: false, depuis: null, total: 0, mode: 0, categories: {} }
 // Changer l'étiquette quand la forme de Conso change : l'ancienne valeur est alors ignorée.
-const conso = atom({ plugin: 'consommation-session', key: 'conso' } as const, vide, {
+const conso = atom({ plugin: 'tableau-de-bord', key: 'conso' } as const, vide, {
   shape: 'conso-2',
 })
 const AVANT = 'avant le suivi'
 // Le classement sous l'anneau : masqué par défaut, un clic sur l'anneau l'affiche.
-const classement = atom({ plugin: 'consommation-session', key: 'classement' } as const, false)
-const ouvertes = atom({ plugin: 'consommation-session', key: 'ouvertes' } as const, [] as string[])
+const classement = atom({ plugin: 'tableau-de-bord', key: 'classement' } as const, false)
+const ouvertes = atom({ plugin: 'tableau-de-bord', key: 'ouvertes' } as const, [] as string[])
 // Le bloc « Application en cours ».
-const appli = atom({ plugin: 'consommation-session', key: 'appli' } as const, null as Appli | null)
-const enCours = atom({ plugin: 'consommation-session', key: 'enCours' } as const, false)
-const lancement = atom({ plugin: 'consommation-session', key: 'lancement' } as const, null as string | null)
-const modifs = atom({ plugin: 'consommation-session', key: 'modifs' } as const, [] as Modif[])
-const modifsOuvertes = atom({ plugin: 'consommation-session', key: 'modifsOuvertes' } as const, false)
-const options = atom({ plugin: 'consommation-session', key: 'options' } as const, '')
-const projet = atom({ plugin: 'consommation-session', key: 'projet' } as const, null as Projet | null)
-const projetOuvert = atom({ plugin: 'consommation-session', key: 'projetOuvert' } as const, false)
-const appliOuverte = atom({ plugin: 'consommation-session', key: 'appliOuverte' } as const, false)
-const optionsEnEdition = atom({ plugin: 'consommation-session', key: 'optionsEnEdition' } as const, false)
+const appli = atom({ plugin: 'tableau-de-bord', key: 'appli' } as const, null as Appli | null)
+const enCours = atom({ plugin: 'tableau-de-bord', key: 'enCours' } as const, false)
+const lancement = atom({ plugin: 'tableau-de-bord', key: 'lancement' } as const, null as string | null)
+const modifs = atom({ plugin: 'tableau-de-bord', key: 'modifs' } as const, [] as Modif[])
+const modifsOuvertes = atom({ plugin: 'tableau-de-bord', key: 'modifsOuvertes' } as const, false)
+const options = atom({ plugin: 'tableau-de-bord', key: 'options' } as const, '')
+const projet = atom({ plugin: 'tableau-de-bord', key: 'projet' } as const, null as Projet | null)
+const projetOuvert = atom({ plugin: 'tableau-de-bord', key: 'projetOuvert' } as const, false)
+const appliOuverte = atom({ plugin: 'tableau-de-bord', key: 'appliOuverte' } as const, false)
+const optionsEnEdition = atom({ plugin: 'tableau-de-bord', key: 'optionsEnEdition' } as const, false)
 
 const CATEGORIES = [
   { id: 'lecture', nom: 'Lecture de fichiers', phrase: 'de la lecture de fichiers', couleur: '#7F77DD' },
@@ -326,15 +326,15 @@ export const register: Register = on => {
       if (tours % 6 === 0) void relireProjet($)
     })
     await $.command.register({
-      name: 'consommation',
-      description: 'Ouvre le panneau Consommation de la session',
+      name: 'tableau',
+      description: 'Ouvre le tableau de bord',
     })
     void $.ui.open({ id: PANNEAU, title: TITRE })
 
     return next(e)
   })
 
-  on('command.run', { command: 'consommation' }, async $ => {
+  on('command.run', { command: 'tableau' }, async $ => {
     // Un onglet fermé par la personne peut rester ouvert pour Claude Code : un nouvel « open » ne
     // ferait alors rien. Le panneau est donc fermé puis rouvert.
     await $.ui.close({ id: PANNEAU }).catch(() => undefined)
@@ -345,9 +345,9 @@ export const register: Register = on => {
     const app = a ? `Application détectée : ${a.nom} (${TYPES[a.type]}).` : `Aucune application détectée dans ${racine ?? '(dossier inconnu)'}.`
     if (!ouvert.isPlaced) {
       const raison = 'reason' in ouvert && ouvert.reason ? ` (${String(ouvert.reason)})` : ''
-      return { text: `Le panneau Consommation de la session n'a pas pu s'afficher${raison}. ${app}` }
+      return { text: `Le tableau de bord n'a pas pu s'afficher${raison}. ${app}` }
     }
-    return { text: `Panneau Consommation de la session ouvert. ${app}` }
+    return { text: `Tableau de bord ouvert. ${app}` }
   })
 
   // Total exact : l'usage que l'API rapporte pour chaque réponse, sous-agents compris.

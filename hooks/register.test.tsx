@@ -2,11 +2,11 @@ import { expect, mock, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
 const PANNEAU = {
-  plugin: 'consommation-session',
+  plugin: 'tableau-de-bord',
   component: 'Pane',
-  requestId: 'consommation-session',
+  requestId: 'tableau-de-bord',
   props: {
-    title: 'Consommation de la session',
+    title: 'Tableau de bord',
     isFocused: false,
     bodyColumns: 48,
     placement: 'dock',
@@ -17,7 +17,7 @@ const PANNEAU = {
 
 function preparer(on: On) {
   mock.clock(on, { now: Date.UTC(2026, 11, 13, 9, 5) })
-  on('command.register', () => ({ value: { command: 'consommation' } }))
+  on('command.register', () => ({ value: { command: 'tableau' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('tool.call', (_, e) => {
@@ -154,7 +154,7 @@ test('la limite de compactage se règle depuis le panneau', async ($, on) => {
     '300 k',
     '400 k',
   ])
-  await $.ui.select({ plugin: 'consommation-session', key: 'compactage', value: '200000' })
+  await $.ui.select({ plugin: 'tableau-de-bord', key: 'compactage', value: '200000' })
   expect(lance).toBe('200000')
   await ui.unmount()
 })
@@ -289,7 +289,7 @@ test("les options de lancement se règlent dans le panneau et passent au program
   await ui.press({ key: 'appli' })
   expect(await ui.find({ type: 'Text', text: /^aucune$/ })).toBeTruthy()
   await ui.press({ key: 'modifier-options' })
-  await $.ui.input({ plugin: 'consommation-session', key: 'options', text: '  --simulate --name "Poste 2" ' })
+  await $.ui.input({ plugin: 'tableau-de-bord', key: 'options', text: '  --simulate --name "Poste 2" ' })
   expect(await ui.find({ type: 'Text', text: /^--simulate --name "Poste 2"$/ })).toBeTruthy()
   await ui.press({ key: 'ouvrir' })
   expect(lances.find(a => a[0] === 'cmd')).toEqual([
@@ -411,9 +411,9 @@ test("les noms coupés par l'ancienne version sont réunis sur une ligne qui le 
   await ui.unmount()
 })
 
-test('/consommation ferme puis rouvre le panneau, et dit si ça a marché', async ($, on) => {
+test('/tableau ferme puis rouvre le panneau, et dit si ça a marché', async ($, on) => {
   mock.clock(on, { now: Date.UTC(2026, 11, 13, 9, 5) })
-  on('command.register', () => ({ value: { command: 'consommation' } }))
+  on('command.register', () => ({ value: { command: 'tableau' } }))
   const actes: string[] = []
   let place = true
   on('ui.close', () => {
@@ -424,10 +424,10 @@ test('/consommation ferme puis rouvre le panneau, et dit si ça a marché', asyn
     actes.push('open')
     return { value: place ? { isPlaced: true } : { isPlaced: false, reason: 'pas de place' } } as never
   })
-  const ok = await $.command.run({ command: 'consommation', args: '' } as never)
+  const ok = await $.command.run({ command: 'tableau', args: '' } as never)
   expect(actes).toEqual(['close', 'open'])
-  expect((ok as { text?: string }).text).toMatch(/^Panneau Consommation de la session ouvert\./)
+  expect((ok as { text?: string }).text).toMatch(/^Tableau de bord ouvert\./)
   place = false
-  const echec = await $.command.run({ command: 'consommation', args: '' } as never)
-  expect((echec as { text?: string }).text).toMatch(/^Le panneau Consommation de la session n'a pas pu s'afficher \(pas de place\)\./)
+  const echec = await $.command.run({ command: 'tableau', args: '' } as never)
+  expect((echec as { text?: string }).text).toMatch(/^Le tableau de bord n'a pas pu s'afficher \(pas de place\)\./)
 })

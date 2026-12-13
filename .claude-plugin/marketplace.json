@@ -1,5 +1,1 @@
-{
-  "name": "claude-mod-consommation-session",
-  "owner": { "name": "SRMaison999" },
-  "plugins": [{ "name": "consommation-session", "source": "./" }]
-}
+{"name":"claude-mod-tableau-de-bord","owner":{"name":"SRMaison999"},"plugins":[{"name":"tableau-de-bord","source":"./"}]}

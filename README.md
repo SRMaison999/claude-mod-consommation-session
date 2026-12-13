@@ -1,4 +1,4 @@
-# Consommation de la session
+# Tableau de bord
 
 Un mode pour Claude Code qui ouvre, à droite de la conversation, un panneau en trois blocs :
 **Projet**, **Application en cours** et **Consommation**. Il marche dans tous les projets ; les blocs
@@ -81,7 +81,7 @@ Clés possibles : `type` (`web`, `windows` ou `android`), `url` et `commande` (w
 **Dans une session Claude Code du terminal**, taper :
 
 ```
-/plugin install consommation-session --marketplace SRMaison999/claude-mod-consommation-session
+/plugin install tableau-de-bord --marketplace SRMaison999/claude-mod-tableau-de-bord
 ```
 
 Répondre `y` pour ajouter la source, puis choisir la portée **utilisateur** (pour tous les projets).
@@ -89,23 +89,33 @@ Répondre `y` pour ajouter la source, puis choisir la portée **utilisateur** (p
 **Depuis un terminal (PowerShell)** :
 
 ```powershell
-claude plugin install consommation-session --marketplace SRMaison999/claude-mod-consommation-session
+claude plugin install tableau-de-bord --marketplace SRMaison999/claude-mod-tableau-de-bord
 ```
 
 **Dans l'application de bureau Claude** : bouton **+** à côté de la zone de message, puis
-**Plugins**, **Add marketplace** avec `SRMaison999/claude-mod-consommation-session`, puis
+**Plugins**, **Add marketplace** avec `SRMaison999/claude-mod-tableau-de-bord`, puis
 **Add plugin**.
 
-Le panneau s'ouvre au début de chaque nouvelle session. S'il est fermé, la commande `/consommation`
+Le panneau s'ouvre au début de chaque nouvelle session. S'il est fermé, la commande `/tableau`
 le rouvre et indique quelle application a été détectée.
 
 ## Mettre à jour
 
 ```powershell
-claude plugin update consommation-session
+claude plugin update tableau-de-bord
 ```
 
 Puis ouvrir une nouvelle session.
+
+**Avant, ce mode s'appelait « Consommation de la session »** (`consommation-session`). Pour passer
+au nouveau nom, désinstaller l'ancien puis installer celui-ci :
+
+```powershell
+claude plugin uninstall consommation-session
+claude plugin install tableau-de-bord --marketplace SRMaison999/claude-mod-tableau-de-bord
+```
+
+Les options de lancement déjà réglées sont à saisir de nouveau.
 
 ## Bon à savoir
 

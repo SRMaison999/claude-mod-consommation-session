@@ -55,7 +55,7 @@ export type Projet = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'consommation-session': {
+    'tableau-de-bord': {
       conso: Shaped<Conso>
       ouvertes: string[]
       classement: boolean

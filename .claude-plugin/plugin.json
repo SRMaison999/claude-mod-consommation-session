@@ -1,6 +1,6 @@
 {
-  "name": "consommation-session",
-  "version": "0.4.2",
-  "description": "Panneau Consommation de la session : contexte, total des tokens et classement des outils",
+  "name": "tableau-de-bord",
+  "version": "0.5.0",
+  "description": "Tableau de bord : le projet (dossier, GitHub, branche), l'application en cours et la consommation de la session",
   "types": "./types/index.d.ts"
 }
