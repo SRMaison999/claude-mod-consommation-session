@@ -107,16 +107,6 @@ claude plugin update tableau-de-bord
 
 Puis ouvrir une nouvelle session.
 
-**Avant, ce mode s'appelait « Consommation de la session »** (`consommation-session`). Pour passer
-au nouveau nom, désinstaller l'ancien puis installer celui-ci :
-
-```powershell
-claude plugin uninstall consommation-session
-claude plugin install tableau-de-bord --marketplace SRMaison999/claude-mod-tableau-de-bord
-```
-
-Les options de lancement déjà réglées sont à saisir de nouveau.
-
 ## Bon à savoir
 
 - Le panneau demande une version récente de Claude Code. Une ancienne commande `claude` (par exemple
