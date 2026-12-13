@@ -1,0 +1,5 @@
+{
+  "name": "claude-mod-consommation-session",
+  "owner": { "name": "SRMaison999" },
+  "plugins": [{ "name": "consommation-session", "source": "./" }]
+}
