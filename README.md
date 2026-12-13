@@ -26,9 +26,6 @@ Un mode pour Claude Code qui ouvre, à droite de la conversation, un panneau int
 
 ## Installation
 
-Il faut avoir accès à ce dépôt privé sur GitHub, et GitHub configuré sur l'ordinateur
-(par exemple `gh auth login`, puis `gh auth setup-git`).
-
 **Dans une session Claude Code du terminal**, taper :
 
 ```
